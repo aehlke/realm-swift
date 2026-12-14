@@ -22,8 +22,10 @@ let cxxSettings: [CXXSetting] = [
     .define("REALM_DEBUG", .when(configuration: .debug)),
     .define("REALM_NO_CONFIG"),
     .define("REALM_INSTALL_LIBEXECDIR", to: ""),
-    .define("REALM_ENABLE_ASSERTIONS", to: "1"),
-    .define("REALM_ENABLE_ENCRYPTION", to: "1"),
+    .define("REALM_ENABLE_ASSERTIONS", to: "1", .when(configuration: .debug)),
+    .define("REALM_ENABLE_ASSERTIONS", to: "0", .when(configuration: .release)),
+    .define("REALM_ENABLE_ENCRYPTION", to: "1", .when(configuration: .debug)),
+    .define("REALM_ENABLE_ENCRYPTION", to: "0", .when(configuration: .release)),
 
     .define("REALM_VERSION_MAJOR", to: String(coreVersion.major)),
     .define("REALM_VERSION_MINOR", to: String(coreVersion.minor)),
@@ -59,7 +61,7 @@ let package = Package(
             targets: ["RealmSwift"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/aehlke/realm-core.git", revision: "48b7e6b4ca987b800d7972846ae3e52541dddad4")
+        .package(url: "https://github.com/aehlke/realm-core.git", revision: "068bcb1f46c30cbd6a92bc3a32835f2226b3e1d2")
     ],
     targets: [
       .target(
