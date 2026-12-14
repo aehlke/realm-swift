@@ -19,7 +19,9 @@
 #import "RLMGeospatial_Private.hpp"
 #import "RLMUtil.hpp"
 
+#if REALM_ENABLE_GEOSPATIAL
 #import <realm/geospatial.hpp>
+#endif
 
 @implementation RLMGeospatialPoint
 - (nullable instancetype)initWithLatitude:(double)latitude longitude:(double)longitude {
@@ -38,9 +40,11 @@
     return self;
 }
 
+#if REALM_ENABLE_GEOSPATIAL
 - (realm::GeoPoint)value {
     return realm::GeoPoint{_longitude, _latitude, _altitude};
 }
+#endif
 
 - (BOOL)isEqual:(id)other {
     if (auto point = RLMDynamicCast<RLMGeospatialPoint>(other)) {
@@ -62,10 +66,12 @@
     return self;
 }
 
+#if REALM_ENABLE_GEOSPATIAL
 - (realm::Geospatial)geoSpatial {
     realm::GeoBox geo_box{realm::GeoPoint{_bottomLeft.longitude, _bottomLeft.latitude}, realm::GeoPoint{_topRight.longitude, _topRight.latitude}};
     return realm::Geospatial{geo_box};
 }
+#endif
 
 - (BOOL)isEqual:(id)other {
     if (auto box = RLMDynamicCast<RLMGeospatialBox>(other)) {
@@ -102,6 +108,7 @@
     return [self initWithOuterRing:outerRing holes:nil];
 }
 
+#if REALM_ENABLE_GEOSPATIAL
 - (realm::Geospatial)geoSpatial {
     std::vector<std::vector<realm::GeoPoint>> points;
     std::vector<realm::GeoPoint> outer_ring;
@@ -123,6 +130,7 @@
     realm::GeoPolygon geo_polygon{points};
     return realm::Geospatial{geo_polygon};
 }
+#endif
 
 - (BOOL)isEqual:(id)other {
     if (auto polygon = RLMDynamicCast<RLMGeospatialPolygon>(other)) {
@@ -208,10 +216,12 @@ static double const c_earthRadiusMeters = 6378100.0;
     return [self initWithCenter:center radiusInRadians:radius.radians];
 }
 
+#if REALM_ENABLE_GEOSPATIAL
 - (realm::Geospatial)geoSpatial {
     realm::GeoCircle geo_circle{_radians, _center.value};
     return realm::Geospatial{geo_circle};
 }
+#endif
 
 - (BOOL)isEqual:(id)other {
     if (auto circle = RLMDynamicCast<RLMGeospatialCircle>(other)) {

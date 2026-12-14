@@ -25,7 +25,9 @@ class Geospatial;
 RLM_HEADER_AUDIT_BEGIN(nullability, sendability)
 
 @protocol RLMGeospatial_Private <NSObject>
+#if REALM_ENABLE_GEOSPATIAL
 - (realm::Geospatial)geoSpatial;
+#endif
 @end
 
 RLM_HEADER_AUDIT_END(nullability, sendability)

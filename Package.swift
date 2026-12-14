@@ -30,7 +30,7 @@ let cxxSettings: [CXXSetting] = [
     .define("REALM_VERSION_PATCH", to: String(coreVersion.patch)),
     .define("REALM_VERSION_EXTRA", to: "\"\(coreVersion.prereleaseIdentifiers.first ?? "")\""),
     .define("REALM_VERSION_STRING", to: "\"\(coreVersion)\""),
-    .define("REALM_ENABLE_GEOSPATIAL", to: "1"),
+    .define("REALM_ENABLE_GEOSPATIAL", to: "0"),
 ]
 let testCxxSettings: [CXXSetting] = cxxSettings + [
     // Command-line `swift build` resolves header search paths
@@ -59,7 +59,7 @@ let package = Package(
             targets: ["RealmSwift"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/aehlke/realm-core.git", revision: "33d180057a8047da465fea0ab1c122514cbaf599")
+        .package(url: "https://github.com/aehlke/realm-core.git", revision: "48b7e6b4ca987b800d7972846ae3e52541dddad4")
     ],
     targets: [
       .target(

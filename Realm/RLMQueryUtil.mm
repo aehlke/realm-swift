@@ -987,8 +987,14 @@ void QueryBuilder::add_link_constraint(NSPredicateOperatorType operatorType,
 #pragma mark Geospatial
 
 void QueryBuilder::add_within_constraint(const ColumnReference& column, id<RLMGeospatial_Private> geospatial) {
+#if REALM_ENABLE_GEOSPATIAL
     auto geoQuery = column.resolve<Link>().geo_within(geospatial.geoSpatial);
     m_query.and_query(std::move(geoQuery));
+#else
+    static_cast<void>(column);
+    static_cast<void>(geospatial);
+    @throw RLMException(@"Geospatial queries are disabled in this build.");
+#endif
 }
 
 // iterate over an array of subpredicates, using @func to build a query from each
